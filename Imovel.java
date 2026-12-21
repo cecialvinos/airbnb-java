@@ -5,9 +5,13 @@ public abstract class Imovel {
     private boolean disponivel;
     private Anfitriao anfitriao;
 
+    public Imovel() {
+        this.disponivel = true;
+    }
+
     public Imovel(String titulo, double diaria, Anfitriao anfitriao) {
-        this.titulo = titulo;
-        this.diaria = diaria;
+        setTitulo(titulo);
+        setDiaria(diaria);
         this.anfitriao = anfitriao;
         this.disponivel = true;
     }
@@ -21,6 +25,23 @@ public abstract class Imovel {
 
     public String getTitulo() {
         return titulo;
+    }
+
+    public void setTitulo(String titulo) {
+        if (!titulo.isEmpty()) {
+            this.titulo = titulo;
+        }
+    }
+
+    // Validação: a diária precisa ser maior que zero
+    public void setDiaria(double diaria) {
+        if (diaria > 0) {
+            this.diaria = diaria;
+        }
+    }
+
+    public void setAnfitriao(Anfitriao anfitriao) {
+        this.anfitriao = anfitriao;
     }
 
     public double getDiaria() {

@@ -28,6 +28,11 @@ public class Airbnb {
             return;
         }
 
+        if (noites < 1) {
+            System.out.println("A reserva precisa de pelo menos 1 noite.");
+            return;
+        }
+
         imovel.setDisponivel(false);
         Reserva reserva = new Reserva(hospede, imovel, noites);
         reservas.add(reserva);

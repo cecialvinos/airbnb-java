@@ -1,6 +1,10 @@
 public class Casa extends Imovel {
     private static final double TAXA_LIMPEZA = 80;
 
+    public Casa() {
+        super();
+    }
+
     public Casa(String titulo, double diaria, Anfitriao anfitriao) {
         super(titulo, diaria, anfitriao);
     }

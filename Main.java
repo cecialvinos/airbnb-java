@@ -12,15 +12,42 @@ public class Main {
 
         int tipo;
         do {
-            System.out.println("\nQuem está entrando?  1-Dono do imóvel  2-Cliente  0-Encerrar");
+            System.out.println("\nQuem está entrando?  1-Dono do imóvel  2-Cliente  3-Demonstração de POO  0-Encerrar");
             tipo = lerNumero("Opção: ");
 
             if (tipo == 1) {
                 menuAnfitriao(new Anfitriao(lerTexto("Seu nome: ")));
             } else if (tipo == 2) {
                 menuHospede(new Hospede(lerTexto("Seu nome: ")));
+            } else if (tipo == 3) {
+                demonstrar();
             }
         } while (tipo != 0);
+    }
+
+    // Mostra os conceitos pedidos na atividade
+    private static void demonstrar() {
+        // Objetos criados com os dois tipos de construtor
+        Anfitriao dono = new Anfitriao("Carlos");
+        Casa casa = new Casa();
+        Apartamento apartamento = new Apartamento("Studio", 100, dono);
+
+        // Alterando atributos com setters
+        casa.setTitulo("Casa de campo");
+        casa.setDiaria(200);
+        casa.setAnfitriao(dono);
+
+        // Consultando com getters (herdados de Imovel e Usuario)
+        System.out.println(casa.getTitulo() + " - dono: " + casa.getAnfitriao().getNome());
+        System.out.println("Diária: R$ " + casa.getDiaria());
+
+        // Validação: valor negativo é ignorado
+        casa.setDiaria(-50);
+        System.out.println("Após tentar -50: R$ " + casa.getDiaria());
+
+        // Mesmo método, resultados diferentes (polimorfismo)
+        System.out.println("Casa, 2 noites: R$ " + casa.calcularTotal(2));
+        System.out.println("Apartamento, 2 noites: R$ " + apartamento.calcularTotal(2));
     }
 
     private static void menuAnfitriao(Anfitriao anfitriao) {
