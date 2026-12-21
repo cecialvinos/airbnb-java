@@ -34,17 +34,44 @@ public class Airbnb {
         System.out.println("Reserva feita: " + reserva.getResumo());
     }
 
-    public void listarReservas() {
-        if (reservas.isEmpty()) {
-            System.out.println("Nenhuma reserva.");
-        }
-        for (int i = 0; i < reservas.size(); i++) {
-            System.out.println((i + 1) + ". " + reservas.get(i).getResumo());
+    // Dono: só os imóveis dele
+    public void listarImoveisDoAnfitriao(Anfitriao anfitriao) {
+        for (Imovel imovel : imoveis) {
+            if (imovel.getAnfitriao().getNome().equals(anfitriao.getNome())) {
+                String status = imovel.isDisponivel() ? "disponível" : "reservado";
+                System.out.println(imovel.getTipo() + ": " + imovel.getTitulo()
+                        + " | R$ " + imovel.getDiaria() + " por noite | " + status);
+            }
         }
     }
 
-    public void cancelarReserva(int numero) {
-        Reserva reserva = reservas.remove(numero - 1);
+    // Dono: só as reservas feitas nos imóveis dele
+    public void listarReservasDoAnfitriao(Anfitriao anfitriao) {
+        for (Reserva reserva : reservas) {
+            if (reserva.getImovel().getAnfitriao().getNome().equals(anfitriao.getNome())) {
+                System.out.println(reserva.getResumo());
+            }
+        }
+    }
+
+    // Cliente: só as reservas dele
+    public void listarReservasDoHospede(Hospede hospede) {
+        for (int i = 0; i < reservas.size(); i++) {
+            if (reservas.get(i).getHospede().getNome().equals(hospede.getNome())) {
+                System.out.println((i + 1) + ". " + reservas.get(i).getResumo());
+            }
+        }
+    }
+
+    public void cancelarReserva(Hospede hospede, int numero) {
+        Reserva reserva = reservas.get(numero - 1);
+
+        if (!reserva.getHospede().getNome().equals(hospede.getNome())) {
+            System.out.println("Essa reserva não é sua.");
+            return;
+        }
+
+        reservas.remove(reserva);
         reserva.getImovel().setDisponivel(true);
         System.out.println("Reserva cancelada.");
     }

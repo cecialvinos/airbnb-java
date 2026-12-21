@@ -9,6 +9,10 @@ public class Reserva {
         this.noites = noites;
     }
 
+    public Hospede getHospede() {
+        return hospede;
+    }
+
     public Imovel getImovel() {
         return imovel;
     }
